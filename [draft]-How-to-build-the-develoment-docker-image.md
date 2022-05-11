@@ -1,9 +1,20 @@
 **If you just want to compile the hstream project, this manual is not for you.**
 
-Build the logdevice:
+## Prepare
 
 ```sh
+# logdevice
 git clone git@github.com:hstreamdb/LogDevice.git
+
+# all other dependencies
+git clone git@github.com:hstreamdb/docker-haskell.git
+```
+
+Note that any updating push to docker-haskell's `release` branch will auto release the image by github ci. So that you don't need to build it manually. A command `./gen_checksum.sh` may require to be run after the image is pushed.
+
+## Build LogDevice
+
+```sh
 cd LogDevice
 
 docker build . -f docker/Dockerfile.builder --tag hstreamdb/logdevice-builder
@@ -12,12 +23,36 @@ docker build . -f docker/Dockerfile --tag hstreamdb/logdevice
 docker build . -f docker/Dockerfile --tag hstreamdb/logdevice-client --target client
 ```
 
-All other dependencies are under `docker-haskell/dockerfiles`
+## Build grpc
+
+```sh
+cd docker-haskell
+
+# NOTE: v1.35.0 is the version we currently used, and the manual may be outdated.
+docker build . -f dockerfiles/grpc -t ghcr.io/hstreamdb/grpc:1.35.0
+```
+
+## Build hsthrift
 
 ```
-git clone git@github.com:hstreamdb/docker-haskell.git
+docker build . -f dockerfiles/hsthrift -t ghcr.io/hstreamdb/hsthrift
 ```
 
-The image `hstreamdb/haskell` is built through `docker-haskell/Dockerfile`. Tips: the default password of root user is `toor`. So that you can install any other dependencies inside the container if you need.
+## Build ghc
 
-Any updating push to `release` branch will auto release the image by github ci. An `./gen_checksum.sh` may require after the image is pushed.
+For example ghc-8.10.7:
+
+```
+docker build . -f dockerfiles/ghc-builder --build-arg GHC=ghc-8.10.7-release -t ghcr.io/hstreamdb/ghc-builder:8.10.7
+docker build . -f dockerfiles/ghc --build-arg GHC=8.10.7 -t ghcr.io/hstreamdb/ghc:8.10.7
+```
+
+## Build haskell
+
+For example ghc-8.10.7:
+
+```
+docker build . -f Dockerfile --build-arg GHC=8.10.7 --tag hstreamdb/haskell:8.10.7
+```
+
+The default password of the root user is `toor`. So that you can install any other dependencies inside the container if you need.
