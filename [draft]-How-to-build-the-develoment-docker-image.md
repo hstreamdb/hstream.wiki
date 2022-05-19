@@ -32,12 +32,6 @@ cd docker-haskell
 docker build . -f dockerfiles/grpc -t ghcr.io/hstreamdb/grpc:1.35.0
 ```
 
-## Build hsthrift
-
-```
-docker build . -f dockerfiles/hsthrift -t ghcr.io/hstreamdb/hsthrift
-```
-
 ## Build ghc
 
 For example ghc-8.10.7:
@@ -45,6 +39,12 @@ For example ghc-8.10.7:
 ```
 docker build . -f dockerfiles/ghc-builder --build-arg GHC=ghc-8.10.7-release -t ghcr.io/hstreamdb/ghc-builder:8.10.7
 docker build . -f dockerfiles/ghc --build-arg GHC=8.10.7 -t ghcr.io/hstreamdb/ghc:8.10.7
+```
+
+## Build hsthrift
+
+```
+docker build . -f dockerfiles/hsthrift -t ghcr.io/hstreamdb/hsthrift
 ```
 
 ## Build haskell
