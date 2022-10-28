@@ -4,7 +4,7 @@
 
 ```sh
 # logdevice
-git clone git@github.com:hstreamdb/LogDevice.git
+git clone --recurse-submodules git@github.com:hstreamdb/LogDevice.git
 
 # all other dependencies
 git clone git@github.com:hstreamdb/docker-haskell.git
@@ -17,10 +17,19 @@ Note that any updating push to docker-haskell's `release` branch will auto relea
 ```sh
 cd LogDevice
 
+# zookeeper based
+git checkout -b stable upstream/stable
 docker build . -f docker/Dockerfile.builder --tag hstreamdb/logdevice-builder
 
 docker build . -f docker/Dockerfile --tag hstreamdb/logdevice
 docker build . -f docker/Dockerfile --tag hstreamdb/logdevice-client --target client
+
+# rqlite based
+git checkout main
+docker build . -f docker/Dockerfile.builder --tag hstreamdb/logdevice-builder:rqlite
+
+docker build . -f docker/Dockerfile --tag hstreamdb/logdevice:rqlite
+docker build . -f docker/Dockerfile --tag hstreamdb/logdevice-client:rqlite --target client
 ```
 
 ## Build grpc
@@ -28,7 +37,7 @@ docker build . -f docker/Dockerfile --tag hstreamdb/logdevice-client --target cl
 ```sh
 cd docker-haskell
 
-# NOTE: v1.35.0 is the version we currently used, and the manual may be outdated.
+# NOTE: v1.35.0 is the version we currently use, and this manual may be outdated.
 docker build . -f dockerfiles/grpc -t ghcr.io/hstreamdb/grpc:1.35.0
 ```
 
@@ -52,7 +61,14 @@ docker build . -f dockerfiles/hsthrift -t ghcr.io/hstreamdb/hsthrift
 For example ghc-8.10.7:
 
 ```
-docker build . -f Dockerfile --build-arg GHC=8.10.7 --tag hstreamdb/haskell:8.10.7
+# with zookeeper based logdevice
+docker build . -f Dockerfile --build-arg GHC=8.10.7 --build-arg LD_CLIENT_IMAGE=hstreamdb/logdevice-client --tag hstreamdb/haskell:8.10.7
+
+# with rqlite based logdevice
+docker build . -f Dockerfile \
+  --build-arg GHC=8.10.7 \
+  --build-arg LD_CLIENT_IMAGE=hstreamdb/logdevice-client:rqlite \
+  --tag hstreamdb/haskell:rqlite_8.10.7
 ```
 
 The default password of the root user is `toor`. So that you can install any other dependencies inside the container if you need.
