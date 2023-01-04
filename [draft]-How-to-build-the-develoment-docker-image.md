@@ -10,7 +10,7 @@ git clone --recurse-submodules git@github.com:hstreamdb/LogDevice.git
 git clone git@github.com:hstreamdb/docker-haskell.git
 ```
 
-Note that any updating push to docker-haskell's `release` branch will auto release the image by github ci. So that you don't need to build it manually. A command `./gen_checksum.sh` may require to be run after the image is pushed.
+Note that any updating push to docker-haskell's `release` branch will auto-release the image by GitHub ci. So that you don't need to build it manually. A command `./gen_checksum.sh` may require to be run after the image is pushed.
 
 ## Build LogDevice
 
@@ -43,11 +43,11 @@ docker build . -f dockerfiles/grpc -t ghcr.io/hstreamdb/grpc:1.35.0
 
 ## Build ghc
 
-For example ghc-8.10.7:
+For example, ghc-8.10.7:
 
 ```
-docker build . -f dockerfiles/ghc-builder --build-arg GHC=ghc-8.10.7-release -t ghcr.io/hstreamdb/ghc-builder:8.10.7
-docker build . -f dockerfiles/ghc --build-arg GHC=8.10.7 -t ghcr.io/hstreamdb/ghc:8.10.7
+# You can get your sha256sum from: https://downloads.haskell.org/~ghc/8.10.7/SHA256SUMS
+docker build . -f dockerfiles/ghc_from_haskell --build-arg GHC=8.10.7 --build-arg GHC_RELEASE_SHA256=b6ed67049a23054a8042e65c9976d5e196e5ee4e83b29b2ee35c8a22ab1e5b73 -t ghcr.io/hstreamdb/ghc:8.10.7
 ```
 
 ## Build hsthrift
@@ -58,7 +58,7 @@ docker build . -f dockerfiles/hsthrift -t ghcr.io/hstreamdb/hsthrift
 
 ## Build haskell
 
-For example ghc-8.10.7:
+For example, ghc-8.10.7:
 
 ```
 # with zookeeper based logdevice
