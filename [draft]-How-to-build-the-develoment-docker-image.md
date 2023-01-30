@@ -20,6 +20,8 @@ cd LogDevice
 # zookeeper based
 git checkout -b stable upstream/stable
 docker build . -f docker/Dockerfile.builder --tag hstreamdb/logdevice-builder
+# Or use buildx to build multiplatform images, e.g.
+# docker buildx build --platform linux/amd64,linux/arm64 --push -f docker/Dockerfile.builder --tag hstreamdb/logdevice-builder .
 
 docker build . -f docker/Dockerfile --tag hstreamdb/logdevice
 docker build . -f docker/Dockerfile --tag hstreamdb/logdevice-client --target client
