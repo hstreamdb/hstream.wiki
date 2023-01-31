@@ -14,6 +14,8 @@ Note that any updating push to docker-haskell's `release` branch will auto-relea
 
 ## Build LogDevice
 
+NOTE: if you want to build an arm64 image on a 64c32g amd64 machine with the default build args, it may fail because of oom. Instead, you can limit the threads used by docker with `--build-arg PARALLEL=32` to decrease memory usage.
+
 ```sh
 cd LogDevice
 
