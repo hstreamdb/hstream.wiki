@@ -60,6 +60,12 @@ docker build . -f dockerfiles/ghc_from_haskell --build-arg GHC=8.10.7 --build-ar
 docker build . -f dockerfiles/hsthrift -t ghcr.io/hstreamdb/hsthrift
 ```
 
+## Build hadmin-store
+
+```
+docker build . -f dockerfiles/hadmin_store -t ghcr.io/hstreamdb/hadmin-store:latest
+```
+
 ## Build haskell
 
 For example, ghc-8.10.7:
