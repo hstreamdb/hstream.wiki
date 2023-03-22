@@ -72,7 +72,10 @@ For example, ghc-8.10.7:
 
 ```
 # with zookeeper based logdevice
-docker build . -f Dockerfile --build-arg GHC=8.10.7 --build-arg LD_CLIENT_IMAGE=hstreamdb/logdevice-client --tag hstreamdb/haskell:8.10.7
+docker build . -f Dockerfile \
+  --build-arg GHC=8.10.7 \
+  --build-arg LD_CLIENT_IMAGE=hstreamdb/logdevice-client \
+  --tag hstreamdb/haskell:8.10.7
 
 # with rqlite based logdevice
 docker build . -f Dockerfile \
