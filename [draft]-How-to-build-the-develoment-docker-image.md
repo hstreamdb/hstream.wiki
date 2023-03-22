@@ -68,20 +68,20 @@ docker build . -f dockerfiles/hadmin_store -t ghcr.io/hstreamdb/hadmin-store:lat
 
 ## Build haskell
 
-For example, ghc-8.10.7:
+For example, ghc-9.2.7:
 
 ```
 # with zookeeper based logdevice
 docker build . -f Dockerfile \
-  --build-arg GHC=8.10.7 \
+  --build-arg GHC=9.2.7 \
   --build-arg LD_CLIENT_IMAGE=hstreamdb/logdevice-client \
-  --tag hstreamdb/haskell:8.10.7
+  --tag hstreamdb/haskell:9.2.7
 
 # with rqlite based logdevice
 docker build . -f Dockerfile \
-  --build-arg GHC=8.10.7 \
+  --build-arg GHC=9.2.7 \
   --build-arg LD_CLIENT_IMAGE=hstreamdb/logdevice-client:rqlite \
-  --tag hstreamdb/haskell:rqlite_8.10.7
+  --tag hstreamdb/haskell:rqlite_9.2.7
 ```
 
 The default password of the root user is `toor`. So that you can install any other dependencies inside the container if you need.
