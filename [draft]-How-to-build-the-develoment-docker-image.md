@@ -4,10 +4,10 @@
 
 ```sh
 # logdevice
-git clone --recurse-submodules git@github.com:hstreamdb/LogDevice.git
+git clone --recurse-submodules https://github.com/hstreamdb/LogDevice.git
 
 # all other dependencies
-git clone --recurse-submodules git@github.com:hstreamdb/docker-haskell.git
+git clone --recurse-submodules https://github.com:hstreamdb/docker-haskell.git
 ```
 
 Note that any updating push to docker-haskell's `release` branch will auto-release the image by GitHub ci. So that you don't need to build it manually. A command `./gen_checksum.sh` may require to be run after the image is pushed.
